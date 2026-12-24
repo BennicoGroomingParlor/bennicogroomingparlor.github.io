@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bennico Grooming Parlor | Kwesi Bukro, Asakrangwa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg-dark: #0a1420;
+      --bg-card: #111f30;
+      --gold: #d4af37;
+      --gold-light: #f3d97c;
+      --text-main: #f4f6f8;
+      --text-muted: #9fb0c3;
+      --border: rgba(212, 175, 55, 0.25);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Inter", sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    h1, h2, h3, .brand-name {
+      font-family: "Cinzel", serif;
+      letter-spacing: 0.04em;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(10, 20, 32, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0.9rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand img {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1.5px solid var(--gold);
+    }
+
+    .brand-name {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--gold-light);
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.75rem;
+      font-size: 0.95rem;
+    }
+
+    nav a:hover {
+      color: var(--gold-light);
+    }
+
+    /* Hero Section */
+    .hero {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 4.5rem 1.5rem;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.35rem 0.9rem;
+      border: 1px solid var(--gold);
+      border-radius: 999px;
+      color: var(--gold-light);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 4.5vw, 3.4rem);
+      line-height: 1.15;
+      margin-bottom: 1rem;
+      color: #ffffff;
+    }
+
+    .hero h1 span {
+      color: var(--gold);
+    }
+
+    .slogan {
+      font-size: 1.15rem;
+      color: var(--gold-light);
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      max-width: 520px;
+      margin-bottom: 2rem;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.85rem 1.65rem;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      opacity: 0.92;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      color: #0a1420;
+    }
+
+    .btn-outline {
+      border: 1.5px solid var(--gold);
+      color: var(--gold-light);
+    }
+
+    .hero-logo-wrap {
+      display: flex;
+      justify-content: center;
+    }
+
+    .hero-logo {
+      width: 100%;
+      max-width: 360px;
+      border-radius: 50%;
+      border: 3px solid var(--border);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+    }
+
+    /* Sections */
+    section {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 4rem 1.5rem;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 2.75rem;
+    }
+
+    .section-header h2 {
+      font-size: 2rem;
+      color: var(--gold-light);
+      margin-bottom: 0.5rem;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+    }
+
+    /* Services Grid */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.75rem;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .card:hover {
+      border-color: var(--gold);
+      transform: translateY(-4px);
+    }
+
+    .card h3 {
+      color: #ffffff;
+      font-size: 1.15rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    /* Gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .gallery-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .gallery-caption {
+      padding: 0.9rem 1.1rem;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* Location & Hours */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .info-card h3 {
+      color: var(--gold-light);
+      margin-bottom: 0.75rem;
+      font-size: 1.15rem;
+    }
+
+    .info-card p, .info-card li {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .info-card ul {
+      list-style: none;
+    }
+
+    .info-card li {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.35rem 0;
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.1);
+    }
+
+    .info-card li:last-child {
+      border-bottom: none;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 2rem 1.5rem;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      margin-top: 2rem;
+    }
+
+    footer strong {
+      color: var(--gold-light);
+    }
+
+    /* Mobile Responsive */
+    @media (max-width: 768px) {
+      nav ul {
+        display: none;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding-top: 2.5rem;
+      }
+
+      .hero p {
+        margin: 0 auto 2rem;
+      }
+
+      .btn-group {
+        justify-content: center;
+      }
+
+      .hero-logo {
+        max-width: 260px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="brand">
+        <img src="1798140859781.jpg" alt="Bennico Grooming Parlor Logo" />
+        <span class="brand-name">Bennico Grooming</span>
+      </a>
+      <nav>
+        <ul>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#gallery">Inside the Shop</a></li>
+          <li><a href="#visit">Visit Us</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div>
+      <span class="badge">Kwesi Bukro &bull; Asakrangwa, Ghana</span>
+      <h1>Bennico <span>Grooming Parlor</span></h1>
+      <p class="slogan">Make Fresh! Your Satisfaction, Our Priority!</p>
+      <p>
+        Precision haircuts, clean fades, custom designs, and classic grooming in a cool, comfortable, air-conditioned space right in the heart of Kwesi Bukro.
+      </p>
+      <div class="btn-group">
+        <a href="#visit" class="btn btn-primary">Find Our Location</a>
+        <a href="#services" class="btn btn-outline">View Services</a>
+      </div>
+    </div>
+    <div class="hero-logo-wrap">
+      <img
+        src="1798140859781.jpg"
+        alt="Bennico Grooming Parlor Emblem"
+        class="hero-logo"
+      />
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services">
+    <div class="section-header">
+      <h2>Our Grooming Services</h2>
+      <p>Sharp cuts and careful attention to detail for every client.</p>
+    </div>
+    <div class="services-grid">
+      <div class="card">
+        <h3>Precision Haircuts & Fades</h3>
+        <p>Skin fades, taper fades, low/high cuts, and classic trims tailored to your head shape and style.</p>
+      </div>
+      <div class="card">
+        <h3>Hair Art & Designs</h3>
+        <p>Custom razor lines, patterns, and creative freestyle designs to make your cut stand out.</p>
+      </div>
+      <div class="card">
+        <h3>Beard Trim & Line-Up</h3>
+        <p>Crisp shape-ups, beard sculpting, and smooth shaves for a clean, sharp finish.</p>
+      </div>
+      <div class="card">
+        <h3>Hair Coloring & Dye</h3>
+        <p>Clean black dye enhancements, bleaching, and vibrant color styling for a fresh new look.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section id="gallery">
+    <div class="section-header">
+      <h2>The Parlor Experience</h2>
+      <p>Step into a clean, air-conditioned shop equipped for your comfort.</p>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item">
+        <img src="IMG_8437.jpg" alt="Bennico Grooming Parlor storefront signage" />
+        <div class="gallery-caption">Our storefront in Kwesi Bukro, Asakrangwa</div>
+      </div>
+      <div class="gallery-item">
+        <img src="IMG_8439.jpg" alt="Air-conditioned interior with TV entertainment" />
+        <div class="gallery-caption">Air-conditioned space with TV entertainment while you wait</div>
+      </div>
+      <div class="gallery-item">
+        <img src="1798140859781.jpg" alt="Bennico Grooming Parlor official brand logo" />
+        <div class="gallery-caption">Bennico Grooming Parlor — Make Fresh!</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Visit & Contact -->
+  <section id="visit">
+    <div class="section-header">
+      <h2>Visit Us</h2>
+      <p>Walk in today and leave looking fresh.</p>
+    </div>
+    <div class="info-grid">
+      <div class="card info-card">
+        <h3>Location</h3>
+        <p>
+          <strong>Bennico Grooming Parlor</strong><br />
+          Kwesi Bukro<br />
+          Asakrangwa, Western Region<br />
+          Ghana
+        </p>
+      </div>
+      <div class="card info-card">
+        <h3>Opening Hours</h3>
+        <ul>
+          <li><span>Monday – Saturday</span><span>8:00 AM – 8:00 PM</span></li>
+          <li><span>Sunday</span><span>1:00 PM – 7:00 PM</span></li>
+        </ul>
+      </div>
+      <div class="card info-card">
+        <h3>Contact & Bookings</h3>
+        <p>
+          Call or WhatsApp to book your chair:<br /><br />
+          <strong>Phone:</strong> +233 XX XXX XXXX<br />
+          <strong>WhatsApp:</strong> +233 XX XXX XXXX
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2026 <strong>Bennico Grooming Parlor</strong>. All rights reserved. &bull; Kwesi Bukro, Asakrangwa, Ghana.</p>
+  </footer>
+
+</body>
+</html>
